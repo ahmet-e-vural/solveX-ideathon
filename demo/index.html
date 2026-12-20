@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);
 --line:light-dark(#dfe2e8,#272c35);--panel:light-dark(#f5f6f8,#161a21);
 --red:light-dark(#c1121f,#ff5a63);--redbg:light-dark(#fbe7e8,#3a1418);
 --blue:light-dark(#0b4f8a,#6fb1ec);--bluebg:light-dark(#e6eef6,#132536);
 --green:light-dark(#2f7d4f,#5cc489);--greenbg:light-dark(#e5f2ea,#14291d);
 --gray:light-dark(#6b7280,#a3a9b4);--graybg:light-dark(#eef0f3,#1f242c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
@@ -64,6 +64,8 @@ button[disabled]{opacity:.55;cursor:wait}
 .card .k{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .card .md{font-size:12px;border-radius:99px;padding:0 8px;background:var(--red);color:#fff;font-weight:600}
 .card .t2{font-weight:600}
+.u{background:var(--bluebg);border-color:var(--blue)}.u .k{color:var(--blue)}
+.card .mod{font-size:12px;border-radius:99px;padding:0 8px;background:var(--green);color:#fff;font-weight:600}
 .gir{animation:gir .4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .why span.bekl{border-color:var(--gray);color:var(--gray)}
@@ -213,7 +215,7 @@ footer a{color:var(--blue)}
 </div>
 
 <footer>
-  Kurallar: Çocuk ve Genç İşçilerin Çalıştırılma Usul ve Esasları Hakkında Yönetmelik (RG 06.04.2004/25425, son değişiklik RG 12.05.2017/30064), <a href="https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&amp;MevzuatNo=5457&amp;MevzuatTertip=5">mevzuat.gov.tr</a>. Yönetmeliğin 5/A maddesine göre MESEM öğrencilerinin işletmede yapacağı işler MEB tarafından belirlenir; demo yönetmeliğin genel kurallarını kullanır, gerçek sistemde MEB listesi eklenir. Kırmızı kart bir karar değil, insan incelemesi için işarettir. Atölye ve çırak adları kurgusaldır.
+  Kurallar: Çocuk ve Genç İşçilerin Çalıştırılma Usul ve Esasları Hakkında Yönetmelik (RG 06.04.2004/25425, son değişiklik RG 12.05.2017/30064), <a href="https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&amp;MevzuatNo=5457&amp;MevzuatTertip=5">mevzuat.gov.tr</a>. Yönetmeliğin 5/A maddesine göre MESEM öğrencilerinin işletmede yapacağı işler MEB tarafından belirlenir; demo yönetmeliğin genel kurallarını kullanır, gerçek sistemde MEB listesi eklenir. Öğretici iş tanımı: MEB MTEGM, <a href="https://meslek.meb.gov.tr/upload/cop9_mem/2021_motorlu_mem_cop.pdf">Mesleki Eğitim Merkezi Motorlu Araçlar Teknolojisi Alanı Çerçeve Öğretim Programı</a>; iş, çırağın dalındaki bir modülle eşleşirse öğretici sayılır. Geçmiş günler örnek veridir. Kırmızı kart bir karar değil, insan incelemesi için işarettir. Atölye ve çırak adları kurgusaldır.
 </footer>
 
 <script>
@@ -222,10 +224,46 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 const CIRAKLAR = [
-  {id:'emre', ad:'Emre, 15 yaş', atolye:'kemal'},
-  {id:'zeynep', ad:'Zeynep, 16 yaş', atolye:'yildiz'},
-  {id:'mert', ad:'Mert, 17 yaş', atolye:'ahsap'}
+  {id:'emre', ad:'Emre, 15 yaş', atolye:'kemal', dal:'mekanik'},
+  {id:'zeynep', ad:'Zeynep, 16 yaş', atolye:'yildiz', dal:'govde'},
+  {id:'mert', ad:'Mert, 17 yaş', atolye:'ahsap', dal:'boya'}
 ];
+// Modül adları: MEB MTEGM, Mesleki Eğitim Merkezi Motorlu Araçlar Teknolojisi Alanı Çerçeve Öğretim Programı (meslek.meb.gov.tr/upload/cop9_mem/2021_motorlu_mem_cop.pdf).
+// Anahtar kelimeler bizim yedek mod için yazdığımız eşleştirme ipuçlarıdır, MEB'e ait değildir.
+const DALLAR = {
+  mekanik: {ad:'Otomotiv Mekanikerliği', moduller:[
+    {ad:'Temel Servis Ekipmanları', k:['el alet','takım','sehpa','lift','kaldır','ölçü alet']},
+    {ad:'Temel Mekanik İşlemler', k:['eğe','markala','delik','diş aç','perçin']},
+    {ad:'Periyodik Bakım', k:['yağ','filtre','bakım']},
+    {ad:'Fren Sistemleri', k:['fren','balata']},
+    {ad:'Kavrama Sistemleri', k:['debriyaj','kavrama']},
+    {ad:'Süspansiyon Sistemleri', k:['amortisör','süspansiyon']},
+    {ad:'Ön Düzen ve Tekerlekler', k:['rulman','tekerlek','rot','balans']},
+    {ad:'Marş Sistemleri', k:['marş']},
+    {ad:'Şarj Sistemleri', k:['şarj','alternatör','akü']}]},
+  govde: {ad:'Otomotiv Gövde', moduller:[
+    {ad:'Temel Kaynak', k:['elektrot','temel kaynak']},
+    {ad:'Gazaltı Kaynağı', k:['gaz altı','gazaltı']},
+    {ad:'Punta Kaynağı', k:['punta']},
+    {ad:'Otomotiv Sac Şekillendirme', k:['sac','bük']},
+    {ad:'Gövde Düzeltme', k:['göçük','ezik','çektirme']},
+    {ad:'Gövde Düzeltme Sonrası İşlemleri', k:['macun']}]},
+  boya: {ad:'Otomotiv Boya', moduller:[
+    {ad:'Yüzey Hazırlama', k:['zımpara','yüzey']},
+    {ad:'Yüzey Dolgu İşlemleri', k:['macun','dolgu']},
+    {ad:'Astar Boya Uygulamaları', k:['astar']},
+    {ad:'Renk Hazırlama', k:['renk']},
+    {ad:'Boya Hatalarını Düzeltme', k:['pasta','cila']},
+    {ad:'Kompresörler', k:['kompresör']}]}
+};
+const TEKRAR_AD = {'çay':'Çay taşıma','kahve':'Kahve yapma','süpür':'Süpürme','temizl':'Temizlik','depo':'Depo işi','yıka':'Araba yıkama','ayak işi':'Ayak işi','paspas':'Paspas','bekle':'Bekleme','getir götür':'Getir götür','sigara al':'Sigara alma','ekmek al':'Ekmek alma'};
+// Örnek geçmiş: son 9 iş günü (kurgusal). Bugünkü notla birlikte son 10 güne bakılır.
+const GECMIS0 = {
+  emre: [['Periyodik Bakım'],['süpür'],['Periyodik Bakım'],[],['Fren Sistemleri'],['süpür'],[],['Periyodik Bakım'],['depo']],
+  zeynep: [['Temel Kaynak'],['Temel Kaynak'],['Gazaltı Kaynağı'],['süpür'],['Temel Kaynak'],['Punta Kaynağı'],['Gazaltı Kaynağı'],[],['Gazaltı Kaynağı']],
+  mert: [['çay','süpür'],['çay','yıka'],['çay','süpür'],['süpür'],['çay','süpür'],['çay'],['çay','süpür','yıka'],['Yüzey Hazırlama'],['çay','süpür']]
+};
+let gecmis = JSON.parse(JSON.stringify(GECMIS0));
 const ORNEKLER = [
   {ad:'Riskli gün (Emre)', cirak:'emre', not:"Bugün ustam 'sen hallet' deyip çıktı, rulman presini ilk defa tek başıma kullandım, kimse göstermemişti. Akşam dokuza kadar kaldık. Sonra depoyu süpürdüm. Açıkçası bırakmayı düşünüyorum, hiçbir şey öğretmiyorlar."},
   {ad:'Öğretici gün (Zeynep)', cirak:'zeynep', not:"Ustamla birlikte gaz altı kaynağı çalıştık, dikiş çekmeyi gösterdi, ilk defa ben yaptım. Maskeyi ve eldiveni taktım. Öğle arasında bir saat mola verdik, beşte çıktım."},
@@ -233,13 +271,13 @@ const ORNEKLER = [
 ];
 const ATOLYE0 = [
   {id:'demir', ad:'Demir Torna', alan:'Metal · 3 çırak', skor:40, isaret:0},
-  {id:'yildiz', ad:'Yıldız Kaynak', alan:'Metal · 2 çırak', skor:35, isaret:0},
-  {id:'kemal', ad:'Kemal Oto Servis', alan:'Motorlu araçlar · 2 çırak', skor:20, isaret:1},
-  {id:'ahsap', ad:'Ahşap Mobilya Atölyesi', alan:'Mobilya · 2 çırak', skor:15, isaret:0},
+  {id:'yildiz', ad:'Yıldız Kaporta', alan:'Otomotiv gövde · 2 çırak', skor:35, isaret:0},
+  {id:'kemal', ad:'Kemal Oto Servis', alan:'Otomotiv mekanik · 2 çırak', skor:20, isaret:1},
+  {id:'ahsap', ad:'Yılmaz Oto Boya', alan:'Otomotiv boya · 2 çırak', skor:15, isaret:0},
   {id:'bobinaj', ad:'Elektrik Bobinaj', alan:'Elektrik · 2 çırak', skor:10, isaret:0}
 ];
 let atolyeler = ATOLYE0.map(a => ({...a, neden:[]}));
-const PORTFOY0 = {emre:[{ad:'Yağ ve filtre değişimi', d:'onaylı'}], zeynep:[{ad:'Elektrot kaynağında düz dikiş', d:'onaylı'}], mert:[{ad:'Zımparalama ve yüzey hazırlığı', d:'onaylı'}]};
+const PORTFOY0 = {emre:[{ad:'Periyodik Bakım', d:'onaylı'}], zeynep:[{ad:'Temel Kaynak', d:'onaylı'}], mert:[{ad:'Yüzey Hazırlama', d:'onaylı'}]};
 let portfoy = JSON.parse(JSON.stringify(PORTFOY0)), sonuclar = {}, secili = null;
 
 // ---------- Kurallar (yönetmelik karar verir) ----------
@@ -263,7 +301,7 @@ function kurallar(f) {
 const pad = h => String(h).padStart(2,'0');
 
 // ---------- Çevrimdışı çıkarım (yedek) ----------
-const GRI = ['çay','süpür','temizl','depo','yıka','ayak işi','paspas','bekle','getir götür','sigara al','ekmek al'];
+const GRI = ['çay','kahve','süpür','temizl','depo','yıka','ayak işi','paspas','bekle','getir götür','sigara al','ekmek al'];
 const BECERI = ['değiştir','öğren','gösterdi','yaptık','yaptım','ölç','montaj','söktük','taktık','bağladık','çektim','ayarla','çalıştık','kaynak','tamir','kestik','boyadık'];
 const MADDE = ['tiner','solvent','asit','kimyasal','yapıştırıcı','selülozik','boya'];
 const DUYGU = ['bırak','sıkıl','boşuna','öğretmiyor','bağır','kavga','istemiyorum','dokundurmuyor','hiçbir şey öğren','azarla'];
@@ -274,7 +312,8 @@ function saatOku(s) {
   for (const k of Object.keys(SAYI).sort((x,y)=>y.length-x.length)) if (s.includes(k)) return SAYI[k];
   return null;
 }
-function cevrimdisi(text) {
+function modulBul(c, dal) { const d = DALLAR[dal]; if (!d) return null; const m = d.moduller.find(m => m.k.some(k => c.includes(k))); return m ? m.ad : null; }
+function cevrimdisi(text, dal) {
   const t = text.toLocaleLowerCase('tr');
   const f = {isler:[], cikis_saati:null, calisma_saati:null, mola:null, tehlikeli_madde:[], gurultu:false, para_tasima:false, parca_basi:false, tatil_gunu:false, duygular:[], kkd:false};
   const ustaYok = /usta\w*\s+(yoktu|gitti|çıktı|ayrıldı)|tek başıma|sen hallet|kimse göstermem|kimse öğretmem/.test(t);
@@ -287,10 +326,11 @@ function cevrimdisi(text) {
     if (/maske|eldiven|gözlük|kulaklık/.test(c) && !RISKLI_MAKINE.some(m=>c.includes(m))) continue;
     const makine = RISKLI_MAKINE.find(m=>c.includes(m)) || null;
     const gri = GRI.some(g=>c.includes(g));
-    const beceri = BECERI.some(b=>c.includes(b)) || !!makine;
+    const modul = gri ? null : modulBul(c, dal);
+    const beceri = BECERI.some(b=>c.includes(b)) || !!makine || !!modul;
     if (!gri && !beceri) continue;
     const parcalar = gri ? c.split(/,\s*/).filter(p=>GRI.some(g=>p.includes(g))) : [c];
-    for (const p of parcalar) f.isler.push({ad: ilkHarf(p), kova: gri ? 'ogretmeyen' : 'ogretici', makine: gri ? null : makine, usta_yaninda: gri ? null : (ustaYok && !/ustamla|ustayla|birlikte/.test(p) ? false : (ustaVar ? true : null))});
+    for (const p of parcalar) f.isler.push({ad: ilkHarf(p), kova: gri ? 'ogretmeyen' : (modul ? 'ogretici' : 'belirsiz'), modul, makine: gri ? null : makine, usta_yaninda: gri ? null : (ustaYok && !/ustamla|ustayla|birlikte/.test(p) ? false : (ustaVar ? true : null))});
   }
   const cik = t.match(/(akşam|gece)?\s*(saat\s*)?([0-9:.]+|on bir|onbir|on iki|yedi|sekiz|dokuz|beş|altı|dört|on)\s*(['’]?[ae]?\s*kadar|['’]?[td][ae]\s*çıktı|['’]?[td][ae]\s*çık)/);
   if (cik) { let h = saatOku(cik[3]); if (h != null) { if (h < 12) h += 12; f.cikis_saati = h; } }
@@ -316,9 +356,9 @@ const ilkHarf = s => { s = s.replace(/^(sonra|ardından|bugün|açıkçası)\s+/
 // ---------- Yapay zeka çıkarımı (Claude) ----------
 let sample = null, zamanAsimi = false;
 const AI_SURE = 9000;
-const ISTEM = metin => `Sen bir bilgi çıkarma aracısın. Aşağıda Türkiye'de MESEM'de okuyan bir çırağın gün sonu notu var. Hukuki karar VERME; sadece notta açıkça söylenenleri yapılandır. Söylenmeyen alanlara null yaz, tahmin etme.
+const ISTEM = (metin, dal) => `Sen bir bilgi çıkarma aracısın. Aşağıda Türkiye'de MESEM'de okuyan bir çırağın gün sonu notu var. Çırağın dalı: ${DALLAR[dal].ad}. Bu dalın MEB çerçeve öğretim programındaki modüller: ${DALLAR[dal].moduller.map(m=>m.ad).join('; ')}. Hukuki karar VERME; sadece notta açıkça söylenenleri yapılandır. Söylenmeyen alanlara null yaz, tahmin etme.
 Sadece şu JSON'u döndür:
-{"isler":[{"ad":"kısa iş tanımı, çırağın sözleriyle","kova":"ogretici" veya "ogretmeyen" (çay, temizlik, ayak işi, araba yıkama, beklemek gibi meslek öğretmeyen işler ogretmeyen),"makine":"kullanılan makine adı tek kelime (pres, torna, freze, taşlama, kaynak, hızar, testere, planya, matkap, kompresör, kırıcı) ya da null","usta_yaninda":true/false/null}],
+{"isler":[{"ad":"kısa iş tanımı, çırağın sözleriyle","modul":"işin açıkça karşılık geldiği modülün listedeki adı, birebir; emin değilsen null","kova":"ogretici" (sadece modul doluysa) veya "ogretmeyen" (çay, sıradan süpürme, ayak işi, ustanın arabasını yıkamak, beklemek gibi meslek öğretmeyen işler) veya "belirsiz" (meslekle ilgili görünüyor ama listedeki bir modülle eşleştiremiyorsan),"makine":"kullanılan makine adı tek kelime (pres, torna, freze, taşlama, kaynak, hızar, testere, planya, matkap, kompresör, kırıcı) ya da null","usta_yaninda":true/false/null}],
 "cikis_saati":0-24 arası tam sayı (akşam 9 = 21) ya da null,
 "calisma_saati":sayı ya da null (sadece başlangıç ve bitiş ya da süre söylendiyse),
 "mola":true/false/null,
@@ -328,17 +368,17 @@ Sadece şu JSON'u döndür:
 "kkd":true/false (gözlük, eldiven, maske gibi koruyucu donanım söylendi mi),
 "takip":"eksik kalan en önemli bilgi için çırağa sorulacak tek kısa, nazik soru" ya da null}
 Not: """${metin}"""`;
-async function yapayZeka(metin) {
+async function yapayZeka(metin, dal) {
   if (!sample) return null;
   try {
     const ctl = new AbortController(); let t;
     const v = await Promise.race([
-      sample.json(ISTEM(metin), {modelTier:'default', signal: ctl.signal}),
+      sample.json(ISTEM(metin, dal), {modelTier:'default', signal: ctl.signal}),
       new Promise((_, rej) => { t = setTimeout(() => { zamanAsimi = true; ctl.abort(); rej(new Error('timeout')); }, AI_SURE); })
     ]).finally(() => clearTimeout(t));
     if (!v || !Array.isArray(v.isler)) return null;
     return {
-      isler: v.isler.filter(i=>i && i.ad).map(i=>({ad:String(i.ad), kova: i.kova === 'ogretmeyen' ? 'ogretmeyen' : 'ogretici', makine: i.makine ? String(i.makine).toLocaleLowerCase('tr') : null, usta_yaninda: typeof i.usta_yaninda === 'boolean' ? i.usta_yaninda : null})),
+      isler: v.isler.filter(i=>i && i.ad).map(i=>{ const modul = DALLAR[dal].moduller.some(m=>m.ad===i.modul) ? i.modul : null; return {ad:String(i.ad), modul, kova: i.kova === 'ogretmeyen' ? 'ogretmeyen' : (modul ? 'ogretici' : 'belirsiz'), makine: i.makine ? String(i.makine).toLocaleLowerCase('tr') : null, usta_yaninda: typeof i.usta_yaninda === 'boolean' ? i.usta_yaninda : null}; }),
       cikis_saati: Number.isFinite(+v.cikis_saati) && v.cikis_saati !== null ? +v.cikis_saati : null,
       calisma_saati: Number.isFinite(+v.calisma_saati) && v.calisma_saati !== null ? +v.calisma_saati : null,
       mola: typeof v.mola === 'boolean' ? v.mola : null,
@@ -400,14 +440,26 @@ function mentorGorevi(a, kirmizi) {
   m.append(el('div','m','Sonra öğretmen onaylar: Güvenli Usta / İzlemede / Bildirildi.'));
   box.append(m);
 }
-function kart(cls, k, metin, m, md) { const c = el('div','card '+cls); const kk = el('div','k',k); if (md) kk.append(el('span','md',md)); c.append(kk, el('div','t2',metin)); if (m) c.append(el('div','m',m)); return c; }
+function kart(cls, k, metin, m, md, mod) { const c = el('div','card '+cls); const kk = el('div','k',k); if (md) kk.append(el('span','md',md)); if (mod) kk.append(el('span','mod',mod)); c.append(kk, el('div','t2',metin)); if (m) c.append(el('div','m',m)); return c; }
 
+function tekrarBul(cirakId, f) {
+  const bugun = [...new Set(f.isler.map(i => i.kova === 'ogretmeyen' ? (Object.keys(TEKRAR_AD).find(g => i.ad.toLocaleLowerCase('tr').includes(g)) || null) : (i.kova === 'ogretici' ? i.modul : null)).filter(Boolean))];
+  const gunler = [...gecmis[cirakId], bugun].slice(-10);
+  gecmis[cirakId] = gunler;
+  const say = {}; gunler.forEach(g => g.forEach(x => { say[x] = (say[x] || 0) + 1; }));
+  return Object.entries(say).filter(([x, n]) => n >= 5 && bugun.includes(x)).map(([x, n]) => ({x, n, gun: gunler.length, gri: x in TEKRAR_AD, ad: TEKRAR_AD[x] || x}));
+}
 async function isle(metin, cirakId) {
   zamanAsimi = false;
-  let f = await yapayZeka(metin), kaynak = 'Yapay zeka (Claude) okudu';
-  if (!f) { f = cevrimdisi(metin); kaynak = zamanAsimi ? 'Yapay zeka 9 saniyede yanıt vermedi; yedek çıkarım kullanıldı' : 'Çevrimdışı çıkarım (yapay zeka erişilemediğinde yedek)'; }
+  const c = CIRAKLAR.find(x=>x.id===cirakId);
+  let f = await yapayZeka(metin, c.dal), kaynak = 'Yapay zeka (Claude) okudu';
+  if (!f) { f = cevrimdisi(metin, c.dal); kaynak = zamanAsimi ? 'Yapay zeka 9 saniyede yanıt vermedi; yedek çıkarım kullanıldı' : 'Çevrimdışı çıkarım (yapay zeka erişilemediğinde yedek)'; }
+  const belirsiz = f.isler.find(i => i.kova === 'belirsiz' && !(i.makine && i.usta_yaninda === false));
+  if (belirsiz && (!f.takip || f.takip.startsWith('Bugün saat'))) f.takip = `Bugün "${belirsiz.ad.toLocaleLowerCase('tr')}" dedin. Tam olarak ne yaptın, ustan sana ne gösterdi?`;
+  const tekrar = tekrarBul(cirakId, f);
   const kirmizi = kurallar(f), risk = birakmaRiski(f);
-  const c = CIRAKLAR.find(x=>x.id===cirakId), a = atolyeler.find(x=>x.id===c.atolye);
+  if (tekrar.some(t => t.gri)) { risk.puan = Math.min(risk.puan + 20, 100); risk.neden.push('Öğretmeyen iş her gün tekrar ediyor'); risk.seviye = risk.puan >= 60 ? 'Yüksek' : risk.puan >= 30 ? 'Orta' : 'Düşük'; }
+  const a = atolyeler.find(x=>x.id===c.atolye);
   const onceki = atolyeler.map(x=>x.id);
   a.neden = [];
   if (kirmizi.length) {
@@ -420,10 +472,10 @@ async function isle(metin, cirakId) {
   else if (risk.seviye === 'Orta') { a.skor += 12; a.neden.push('Öğretmeyen iş ağırlıklı'); }
   a.bak = [...new Set([...(a.bak || []), ...kirmizi.map(r=>BAK[r.k.split(':')[0]]).filter(Boolean)])];
   if (a.neden.length && !a.rapor) a.durum = 'Mentör ziyareti bekliyor';
-  for (const i of f.isler) if (i.kova === 'ogretici' && !(i.makine && i.usta_yaninda === false)) portfoy[cirakId].push({ad:i.ad.split(/[,.;]/)[0].trim(), d:'öğretmen onayı bekliyor'});
+  for (const i of f.isler) if (i.kova === 'ogretici' && !(i.makine && i.usta_yaninda === false) && !portfoy[cirakId].some(p => p.ad === i.modul)) portfoy[cirakId].push({ad:i.modul, d:'öğretmen onayı bekliyor'});
   atolyeler.sort((x,y)=>y.skor-x.skor);
   if (a.neden.length) secili = a.id;
-  const r = {f, kirmizi, risk, kaynak, a, onceki};
+  const r = {f, kirmizi, risk, kaynak, a, onceki, tekrar, dal: DALLAR[c.dal].ad};
   sonuclar[cirakId] = r;
   return r;
 }
@@ -432,11 +484,12 @@ async function analiz() {
   const metin = $('note').value.trim();
   if (!metin) { $('status').textContent = 'Önce bir not yaz ya da örneklerden birini seç.'; return; }
   const go = $('go'); go.disabled = true; $('status').textContent = sample ? 'Yapay zeka notu okuyor…' : 'Not okunuyor…';
-  const {f, kirmizi, risk, kaynak, a, onceki} = await isle(metin, $('cirak').value);
+  const {f, kirmizi, risk, kaynak, a, onceki, tekrar, dal} = await isle(metin, $('cirak').value);
   const out = $('out'); out.textContent = '';
   out.append(el('div','status', kaynak + ' · kararları yönetmelik kuralları veriyor'));
   const facts = el('div','facts');
   const add = s => facts.append(el('span','fact',s));
+  add(`Dal: ${dal}`);
   add(`${f.isler.length} iş`);
   if (f.cikis_saati != null) add(`Çıkış ${pad(f.cikis_saati % 24)}:00`);
   if (f.calisma_saati != null) add(`~${f.calisma_saati} saat`);
@@ -445,8 +498,11 @@ async function analiz() {
   out.append(facts);
   for (const i of f.isler) {
     if (i.makine && i.usta_yaninda === false) continue; // gözetimsiz iş öğretici sayılmaz, kırmızıda gösterilir
-    out.append(i.kova === 'ogretici' ? kart('g','Öğretici iş · portföye eklendi', i.ad) : kart('y','Öğretmeyen iş · eğitim kalitesi uyarısı', i.ad));
+    if (i.kova === 'ogretici') out.append(kart('g','Öğretici iş · portföye eklendi', i.ad, null, null, 'Modül: ' + i.modul));
+    else if (i.kova === 'belirsiz') out.append(kart('u','Belirsiz · müfredatla eşleşmedi, çırağa soruluyor', i.ad));
+    else out.append(kart('y','Öğretmeyen iş · müfredatta yok', i.ad));
   }
+  for (const t of tekrar) out.append(kart(t.gri ? 'y' : 'u', t.gri ? 'Tekrar eden iş · eğitim kalitesi uyarısı' : 'Tekrar eden modül · ilerleme kontrolü', `${t.ad}: son ${t.gun} iş gününde ${t.n} gün`, t.gri ? 'Tek gün sorun değil; her gün tekrarlanması çırağın meslek öğrenmediğini gösterir.' : 'Aynı modülde uzun süre kalmak ilerlemenin durduğunu gösterebilir; öğretmen yeni modüle geçişi konuşur.'));
   for (const r of kirmizi) out.append(kart('r','Olası ihlal · koordinatöre işaret', r.k, r.m, 'Yönetmelik ' + ((r.m.match(/md\. \d+/)||['md. 5'])[0])));
   if (!kirmizi.length) out.append(kart('g','Kural ihlali bulunmadı', 'Bu notta yasak iş ya da saat ihlali görünmüyor.'));
   const rb = el('div','risk'); rb.append(el('div','k', `SDG 8.6 erken uyarı · bırakma riski: ${risk.seviye}`));
@@ -548,7 +604,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 
 function sifirla() {
   atolyeler = ATOLYE0.map(a => ({...a, neden:[]}));
-  portfoy = JSON.parse(JSON.stringify(PORTFOY0)); sonuclar = {}; secili = null; $('c-ok').textContent = '';
+  portfoy = JSON.parse(JSON.stringify(PORTFOY0)); gecmis = JSON.parse(JSON.stringify(GECMIS0)); sonuclar = {}; secili = null; $('c-ok').textContent = '';
   $('out').textContent = ''; $('out').append(el('div','empty','Soldan bir örnek seçin; sonuç burada çıkar.')); $('status').textContent = ''; $('note').value = '';
   cizListe(null, null);
 }
