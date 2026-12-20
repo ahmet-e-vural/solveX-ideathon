@@ -1,0 +1,21 @@
+﻿id;gosterge;deger;birim;donem;kaynak;url;dogrulama;dikkat
+S01;MESEM öğrenci sayısı;545569;kişi;Mart 2026 sunumu;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;Haberlerde 492.277 ve 509.085 de geçiyor
+S02;MESEM işletme sayısı;223849;işletme;Mart 2026 sunumu;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;
+S03;Usta öğretici sayısı;230300;kişi;Mart 2026 sunumu;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;
+S04;Koordinatör öğretmen sayısı;27006;kişi;Mart 2026 sunumu;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;
+S05;Öğretmen başına öğrenci;20,2;kişi;Mart 2026;Hesap: S01 / S04;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;hesaplandı;"Ortalama; okullar arası fark bilinmiyor"
+S06;Öğretmen başına işletme;8,3;işletme;Mart 2026;Hesap: S02 / S04;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;hesaplandı;Ortalama
+S07;İşletme başına öğrenci;2,4;kişi;Mart 2026;Hesap: S01 / S02;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;hesaplandı;"Ortalama; tek çıraklı işletme oranı bilinmiyor"
+S08;Ziyaret sıklığı, okul beyanı;en geç 10;gün;2026;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;Resmi beyan, saha ölçümü değil
+S09;Ziyaret sıklığı, Bakan beyanı;7-15;gün;2026;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;Staj yapan öğrenciler anlatılırken söylendi
+S10;Sözleşmesi iptal edilen işletme;23252;işletme;2024-2025;Meclis komisyon tutanağı;https://www.tbmm.gov.tr/Tutanaklar/TutanakGoster/5392;kaynak okundu;Yaklaşık 253 bin işletme denetlendi
+S11;İş kazası geçiren MESEM öğrencisi;9950;kişi;2025 ve 2026;MEB yanıtı, Evrensel haberi;https://www.evrensel.net/haber/6000000/milli-egitim-bakani-yusuf-tekin-acikladi-1-5-yilda-37-ogrenci-is-cinayetlerinde-can-verdi;haber okundu;S13 ile çelişiyor
+S12;Ölen MESEM öğrencisi;37;kişi;2025 ve 2026;MEB yanıtı, Evrensel haberi;https://www.evrensel.net/haber/6000000/milli-egitim-bakani-yusuf-tekin-acikladi-1-5-yilda-37-ogrenci-is-cinayetlerinde-can-verdi;haber okundu;S14 ile çelişiyor
+S13;MESEM iş kazası, önceki yanıt;3080;kaza;2016 - Haziran 2026;MEB yanıtı, Evrensel haberi;https://www.evrensel.net/haber/6000138/egitim-is-mesemde-rakamlar-celiskili-cocuk-olumleri-13ten-37ye-cikti;haber okundu;S11 ile çelişiyor
+S14;MESEM ölümü, önceki yanıt;13;kişi;2016 - Haziran 2026;MEB yanıtı, Evrensel haberi;https://www.evrensel.net/haber/6000138/egitim-is-mesemde-rakamlar-celiskili-cocuk-olumleri-13ten-37ye-cikti;haber okundu;S12 ile çelişiyor
+S15;MESEM iş kazası, Mayıs 2026 haberi;2068;kaza;dönem net değil;MEB yanıtı, Haber Hürriyeti;https://www.haberhurriyeti.com/haber/27940816/mebden-mesem-raporu-5-ayda-10-olumlu-kaza-ve-binlerce-uygunsuz-isletme;haber okundu;"Haber hem son 5 ay hem 2025 sonu itibarıyla diyor; sunumda kullanmayın"
+S16;Çalışırken ölen çocuk, tüm işler;94;kişi;2025;İSİG Meclisi, bianet haberi;https://bianet.org/haber/cocuk-emeginin-bedeli-2025te-94-cocuk-is-cinayeti-316211;haber okundu;Yalnızca MESEM değil
+S17;Çırak ücreti devlet katkısı öngörüsü;60,5;milyar TL;2027;Milletvekili konuşması;https://www.tbmm.gov.tr/milletvekili/UyeGenelKurulKonusmalariDetay?eid=150740;kaynak okundu;Resmi bütçe tablosundan doğrulanmadı
+S18;Ne eğitimde ne işte olan gençler, 15-24 yaş;23,3;%;2025;TÜİK, Medyascope haberi;https://medyascope.tv/2026/05/14/turkiyede-genc-nufus-orani-yuzde-148e-geriledi/;arama özeti;
+S19;MESEM çıraklığı bırakma oranı;;%;;Bulunamadı;;bulunamadı;Sahnede rakam vermeyin
+S20;Büyük ve küçük işletme dağılımı;;%;;Bulunamadı;;bulunamadı;
