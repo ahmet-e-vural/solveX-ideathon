@@ -35,8 +35,7 @@ flowchart LR
     end
     D --- Durumlar
 
-    D3 -. "çırak güvenli atölyeye yönlendirilir" .-> M["Gerekirse başka atölyeye geçer,<br/>okulu bırakmaz"]
-    M -.-> C
+    D3 -. "çırak yönlendirilir" .-> M["Çırak güvenli bir atölyeye geçer,<br/>okulu bırakmaz<br/>↺ döngü 1. adımdan sürer"]
 
     classDef iyi fill:#d4edda,stroke:#2e7d32,color:#000
     classDef uyari fill:#fff3cd,stroke:#b8860b,color:#000
