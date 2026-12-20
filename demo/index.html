@@ -112,7 +112,7 @@ footer a{color:var(--blue)}
       <div class="kpi"><b>~%9,2</b><span>Rastgele ziyaretin uygunsuz işletmeye denk gelme oranı (MEB, 2024: 23.252 / 253.940; haber aktarımı)</span></div>
       <div class="kpi"><b>≥%27</b><span>Hedefimiz: yönlendirilmiş ziyaretlerde 3 kat isabet (pilotta ölçülecek)</span></div>
       <div class="kpi"><b>9.950 kaza</b><span>2025-26 öğretim yılında MESEM öğrencilerinin geçirdiği iş kazası; 37 ölüm (MEB'in TBMM soru önergesine yanıtı, Evrensel aktarımı)</span></div>
-      <div class="kpi"><b>Ölçülmüyor</b><span>MESEM'de çıraklığı bırakma oranı resmi olarak yayımlanmıyor; sistem bunu ilk kez ölçer</span></div>
+      <div class="kpi"><b>%49,78</b><span>Meslek ve teknik ortaöğretimde 20 gün ve üzeri devamsız öğrenci oranı, 2025 (hedef %42). MEB Stratejik Plan 2025 Yıl Sonu İzleme Raporu, s. 17. MESEM'e özgü bırakma oranı yayımlanmıyor.</span></div>
     </div>
   </section>
 </main>
@@ -332,7 +332,7 @@ function sifirla() {
 }
 
 CIRAKLAR.forEach(c => { const o = el('option', null, c.ad); o.value = c.id; $('cirak').append(o); });
-ORNEKLER.forEach(o => { const b = el('button','chip',o.ad); b.type = 'button'; b.addEventListener('click', ()=>{ $('cirak').value = o.cirak; $('note').value = o.not; }); $('presets').append(b); });
+ORNEKLER.forEach(o => { const b = el('button','chip',o.ad); b.type = 'button'; b.addEventListener('click', ()=>{ $('cirak').value = o.cirak; $('note').value = o.not; if (!$('go').disabled) analiz(); }); $('presets').append(b); });
 $('go').addEventListener('click', analiz);
 $('reset').addEventListener('click', sifirla);
 cizListe(null, null);

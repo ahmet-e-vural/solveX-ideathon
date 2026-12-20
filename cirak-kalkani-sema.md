@@ -71,7 +71,12 @@ Renkler: yeşil iyi, sarı uyarı, pembe ihlal.
 - Aynı habere göre iş güvenliği ihlali gerekçesiyle feshedilmiş bir MESEM protokolü yok.
 
 ## Açık sorular: bulunanlar (2026-12-20, web taraması)
-**1. MESEM'de çıraklığı bırakma oranı kaç?** Bulunamadı.
+**1. MESEM'de çıraklığı bırakma oranı kaç?** MESEM'e özgü oran yok, ama MEB'in kendi raporunda güçlü bir yakın gösterge var (2026-12-20 eklendi).
+- **Meslek ve teknik ortaöğretimde 20 gün ve üzeri devamsız öğrenci oranı (PG-2.1.2.3, MTEGM):** 2023'te %46,61, 2024'te %40,64, **2025'te %49,78**. 2025 hedefi %42'ydi, tutmadı. Rapor bunun bir nedeni olarak çalışma saatlerinin okulla çakışmasını sayıyor.
+- **Meslek ve teknik ortaöğretimde 9. sınıf tekrar oranı (PG-2.1.3.3):** 2023'te %24,86, 2024'te %28,47, **2025'te %38,43** (hedef %23).
+- Kaynak: [MEB 2024-2028 Stratejik Planı, 2025 Yıl Sonu İzleme ve Değerlendirme Raporu, Tablo 6, s. 17](https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_03/69bbb0883fe1f089402773_2024-2028_Stratejik_Plani_2025_Yil_Sonu_Izleme_ve_Degerlendirme_Raporu.pdf). Birincil kaynak, PDF'ten okundu.
+- Dikkat: bu oran meslek liselerinin tamamını kapsıyor, MESEM'e özgü değil. Sunumda "8.6 için yakın gösterge" diye sunulmalı.
+- Eski not:
 - Resmi bir oran yayımlanmıyor.
 - Okul müdürleri ve öğretmenler, iş bulamayan öğrencilerin kaydının silinmeyip sistemde tutulduğunu söylüyor. Bunlar tanıklık, resmi veri değil. ([Sözcü](https://www.sozcu.com.tr/is-bulamayanlar-okuldan-da-oldu-wp7056614), [Sol haber](https://haber.sol.org.tr/haber/mebin-garantisi-verdigi-sistem-coktu-ogrencilerin-kaydi-siliniyor-331708))
 - Yani gerçek bırakma kayıtlarda görünmüyor olabilir. Sunumda "ölçülmüyor" demek daha doğru.
@@ -84,10 +89,16 @@ Renkler: yeşil iyi, sarı uyarı, pembe ihlal.
 **3. Öğretmen başına kaç çırak düşüyor, ziyaret ne sıklıkta?** Bulunamadı.
 - 2025-2026'da yaklaşık **492.277 MESEM öğrencisi** var. Başka bir raporda 509.085 geçiyor. ([BirGün](https://www.birgun.net/haber/mesem-somurusu-suruyor-patrona-tesvik-maaslara-fren-743599), [Sol haber](https://haber.sol.org.tr/haber/ogrenci-sayilarinda-mesleki-teknik-liseler-geriliyor-mesemler-yukseliyor-409302))
 - 2024'te **253.940 işletme denetlendi, 23.252'si uygunsuz bulundu** (yaklaşık %9). ([NTV](https://www.ntv.com.tr/turkiye/meslek-liselerini-tercihte-dikkat-cekici-artis-1723031), [Evrensel](https://www.evrensel.net/haber/6000138/egitim-is-mesemde-rakamlar-celiskili-cocuk-olumleri-13ten-37ye-cikti))
-- Koordinatör öğretmen sayısı bulunamadı. Bakanın "öğretmenler haftada bir ziyaret ediyor" açıklaması hâlâ doğrulanmadı.
+- **Kural:** Ortaöğretim Kurumları Yönetmeliği'ne göre aynı işletmede en fazla 15 öğrenci için bir koordinatör öğretmen görevlendirilir ve aynı öğrenci grubu için koordinatörlük haftada bir defa verilir. "Haftada bir" ziyaret sıklığı değil, görevlendirme kuralıdır; yönetmelikte sabit bir ziyaret sıklığı bulunamadı. ([mevzuat.gov.tr](https://mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=18812&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5); madde numarası teyit edilmeli)
+- **Tek il örneği (Tekirdağ, MEB sitesinden haberde derlenmiş):** 11 MESEM, 2.388 işletme, 16.762 öğrenci, 1.515 öğretmen, yani öğretmen başına yaklaşık 11 öğrenci. ([Kısa Dalga, 05.11.2026](https://kisadalga.net/amp/haber/ozel-haber/mesemde-denetim-cikmazi-bakanlik-sorulari-yanitsiz-birakiyor-cocuklar-risk-altinda-141397))
+- **Ziyaret sayısı:** MEB bilgi edinme başvurularında ziyaret sayısını ve sıklığını yanıtlamamış (aynı haber). Eski bir öğrenci "ayda bir geliyordu" diyor; bu tek kişinin tanıklığı.
+- **Yorum:** Ziyaret verisinin hiç yayımlanmaması bizim argümanımızı destekliyor: bugün hangi atölyeye ne sıklıkla gidildiği ölçülmüyor, sistem bunu kaydeder.
 
 **4. Çırakların ne kadarı büyük işletmede, ne kadarı küçük esnafta?** Bulunamadı.
 - Resmi bir dağılım yok.
 - Haberler oto tamirci, elektrikçi, kasap ve berber gibi küçük işletmelerin ağırlıkta olduğunu gösteriyor. ([Diken](https://www.diken.com.tr/?p=1700894))
+- Ulusal dağılım yine bulunamadı. Tekirdağ'da (OSB ağırlıklı) MESEM'e bağlı işletme başına ortalama yaklaşık 73 çalışan var (173.305 işçi / 2.388 işletme, Kısa Dalga haberindeki MEB verisinden bizim hesabımız). Yani OSB illerinde büyük işletmeler de çırak alıyor; bu, ilk müşteri olarak OSB ve büyük şirketler fikrini destekliyor.
+
+**Not: kaza rakamları kaynağa göre çelişiyor.** 9.950 kaza / 37 ölüm (2025-26, Evrensel), 31 Aralık 2025'e kadar 2.068 kaza / 10 ölümlü (başka bir TBMM yanıtı, haber aktarımı), toplam 31.747 öğrenci kazası (TBMM yanıtı, Kısa Dalga aktarımı). Sunumda tek rakam kullanılacaksa kaynağıyla birlikte, "MEB'in kendi verileri bile çelişkili" notuyla verilmeli.
 
 **Sıradaki adım:** Bulunamayan rakamlar için TBMM soru önergesi yanıtları, MEB'in MESEM istatistikleri ve Sayıştay raporları taranabilir.
