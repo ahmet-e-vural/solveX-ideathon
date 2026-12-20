@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çırak Kalkanı demo</title>
+<meta name="claude:search" content="Çırak Kalkanı demosu: çırağın gün sonu notu yazılır ya da söylenir, yapay zeka işleri çıkarır ve yönetmelikle karşılaştırıp yeşil, gri ve kırmızı kartlar gösterir. Yanında koordinatör öğretmenin haftalık ziyaret sırası yeniden sıralanır. Beyaz zeminli, iki sütunlu bir prototip ekranı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);
+--line:light-dark(#dfe2e8,#272c35);--panel:light-dark(#f5f6f8,#161a21);
+--red:light-dark(#c1121f,#ff5a63);--redbg:light-dark(#fbe7e8,#3a1418);
+--blue:light-dark(#0b4f8a,#6fb1ec);--bluebg:light-dark(#e6eef6,#132536);
+--green:light-dark(#2f7d4f,#5cc489);--greenbg:light-dark(#e5f2ea,#14291d);
+--gray:light-dark(#6b7280,#a3a9b4);--graybg:light-dark(#eef0f3,#1f242c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+header,main,footer{padding-inline:max(4vw,16px);max-width:1280px;margin-inline:auto}
+header{padding-block:28px 12px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:600}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:14px;color:var(--mute)}
+.flow b{color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:16px 28px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+section{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+h2{font-size:22px;margin:0 0 4px;font-weight:600;line-height:1.2}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets{margin:10px 0}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.chip{min-height:40px;font-size:14px;padding:6px 12px}
+button[disabled]{opacity:.55;cursor:wait}
+#mic[hidden]{display:none}
+#mic.on{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.status{font-size:14px;color:var(--mute);min-height:22px;margin-top:8px}
+.out{margin-top:14px;display:grid;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.card{border-radius:10px;padding:10px 12px;border-left:5px solid}
+.card .k{font-size:13px;font-weight:600;margin-bottom:2px}
+.card .m{font-size:13px;color:var(--mute);margin-top:4px}
+.g{background:var(--greenbg);border-color:var(--green)}.g .k{color:var(--green)}
+.y{background:var(--graybg);border-color:var(--gray)}.y .k{color:var(--gray)}
+.r{background:var(--redbg);border-color:var(--red)}.r .k{color:var(--red)}
+.risk{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bluebg)}
+.risk .k{font-weight:600;color:var(--blue);font-size:14px}
+.meter{height:10px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);width:0;transition:width .5s}
+.ask{font-size:14px;background:var(--panel);border-radius:10px;padding:8px 12px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li.ws{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:background .4s}
+li.ws .n{font-size:22px;font-weight:600;text-align:center;color:var(--mute)}
+li.ws .t{font-weight:600;line-height:1.25}
+li.ws .d{font-size:13px;color:var(--mute)}
+li.ws .s{font-size:13px;text-align:right;color:var(--mute)}
+li.ws.hot{background:var(--redbg);border-color:var(--red)}
+li.ws.hot .n{color:var(--red)}
+.why{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.why span{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--bg);border:1px solid var(--red);color:var(--red)}
+.up{color:var(--red);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--panel);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{font-size:13px;color:var(--mute);padding-block:4px 32px}
+footer a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Çırak Kalkanı</h1>
+  <p>SDG 8.8 · Çırağı güvenli işte tutmak (ana hedef). Güvende olan ve gerçekten öğrenen çırak okulu bırakmaz (8.6, ikincil).</p>
+  <div class="flow"><b>Çırağın notu</b> → <b>Yapay zeka bilgiyi çıkarır</b> → <b>Yönetmelik karar verir</b> → <b>Öğretmenin ziyaret sırası değişir</b> → <b>İnsan onaylar</b></div>
+</header>
+
+<main>
+  <section id="cirak-panel">
+    <h2>Çırağın gün sonu notu</h2>
+    <p class="sub">30 saniyelik not; yazılır ya da söylenir. Örnek çıraklar ve notlar kurgusaldır.</p>
+    <label for="cirak">Çırak</label>
+    <select id="cirak"></select>
+    <div class="row presets" id="presets"></div>
+    <label for="note">Not</label>
+    <textarea id="note" placeholder="Bugün ne yaptın? Hangi makineyi kullandın, ustan yanında mıydı, saat kaçta çıktın?"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="main" id="go" type="button">Analiz et</button>
+      <button id="mic" type="button" hidden>Söyle</button>
+      <button id="reset" type="button">Sıfırla</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="out" id="out"></div>
+  </section>
+
+  <section id="koord-panel">
+    <h2>Koordinatör öğretmen · bu haftanın ziyaret sırası</h2>
+    <p class="sub">Öğretmen çırağın adını ve notunu görmez; sadece atölyenin neden öne çıktığını görür. Tek nottan alarm çıkmaz: aynı atölyede en az 2 farklı çıraktan işaret gerekir.</p>
+    <ol id="list"></ol>
+    <div class="kpis">
+      <div class="kpi"><b>~%9,2</b><span>Rastgele ziyaretin uygunsuz işletmeye denk gelme oranı (MEB, 2024: 23.252 / 253.940; haber aktarımı)</span></div>
+      <div class="kpi"><b>≥%27</b><span>Hedefimiz: yönlendirilmiş ziyaretlerde 3 kat isabet (pilotta ölçülecek)</span></div>
+      <div class="kpi"><b>9.950 kaza</b><span>2025-26 öğretim yılında MESEM öğrencilerinin geçirdiği iş kazası; 37 ölüm (MEB'in TBMM soru önergesine yanıtı, Evrensel aktarımı)</span></div>
+      <div class="kpi"><b>Ölçülmüyor</b><span>MESEM'de çıraklığı bırakma oranı resmi olarak yayımlanmıyor; sistem bunu ilk kez ölçer</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Kurallar: Çocuk ve Genç İşçilerin Çalıştırılma Usul ve Esasları Hakkında Yönetmelik (RG 06.04.2004/25425, son değişiklik RG 12.05.2017/30064), <a href="https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&amp;MevzuatNo=5457&amp;MevzuatTertip=5">mevzuat.gov.tr</a>. Yönetmeliğin 5/A maddesine göre MESEM öğrencilerinin işletmede yapacağı işler MEB tarafından belirlenir; demo yönetmeliğin genel kurallarını kullanır, gerçek sistemde MEB listesi eklenir. Kırmızı kart bir karar değil, insan incelemesi için işarettir. Atölye ve çırak adları kurgusaldır.
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+const CIRAKLAR = [
+  {id:'emre', ad:'Emre, 15 yaş', atolye:'kemal'},
+  {id:'zeynep', ad:'Zeynep, 16 yaş', atolye:'yildiz'},
+  {id:'mert', ad:'Mert, 17 yaş', atolye:'ahsap'}
+];
+const ORNEKLER = [
+  {ad:'Riskli gün (Emre)', cirak:'emre', not:"Bugün ustam 'sen hallet' deyip çıktı, rulman presini ilk defa tek başıma kullandım, kimse göstermemişti. Akşam dokuza kadar kaldık. Sonra depoyu süpürdüm. Açıkçası bırakmayı düşünüyorum, hiçbir şey öğretmiyorlar."},
+  {ad:'Öğretici gün (Zeynep)', cirak:'zeynep', not:"Ustamla birlikte gaz altı kaynağı çalıştık, dikiş çekmeyi gösterdi, ilk defa ben yaptım. Maskeyi ve eldiveni taktım. Öğle arasında bir saat mola verdik, beşte çıktım."},
+  {ad:'Boşa geçen gün (Mert)', cirak:'mert', not:"Bütün gün çay taşıdım, atölyeyi süpürdüm, ustanın arabasını yıkadım. Makinelere dokundurmuyorlar, sıkıldım."}
+];
+const ATOLYE0 = [
+  {id:'demir', ad:'Demir Torna', alan:'Metal · 3 çırak', skor:40, isaret:0},
+  {id:'yildiz', ad:'Yıldız Kaynak', alan:'Metal · 2 çırak', skor:35, isaret:0},
+  {id:'kemal', ad:'Kemal Oto Servis', alan:'Motorlu araçlar · 2 çırak', skor:20, isaret:1},
+  {id:'ahsap', ad:'Ahşap Mobilya Atölyesi', alan:'Mobilya · 2 çırak', skor:15, isaret:0},
+  {id:'bobinaj', ad:'Elektrik Bobinaj', alan:'Elektrik · 1 çırak', skor:10, isaret:0},
+  {id:'salon', ad:'Işıl Kuaför', alan:'Güzellik · 1 çırak', skor:5, isaret:0}
+];
+let atolyeler = ATOLYE0.map(a => ({...a, neden:[]}));
+
+// ---------- Kurallar (yönetmelik karar verir) ----------
+const M5 = 'Yönetmelik md. 5';
+const RISKLI_MAKINE = ['pres','torna','freze','taşlama','spiral','kaynak','hızar','testere','planya','matkap','kompresör','kırıcı'];
+function kurallar(f) {
+  const kirmizi = [];
+  if (f.cikis_saati != null && f.cikis_saati >= 20) kirmizi.push({k:'Gece döneminde çalışma', m:`Çıkış saati ${pad(f.cikis_saati)}:00. 18 yaşından küçükler gece döneminde çalıştırılamaz (${M5}; gece dönemi en geç 20.00'de başlar, İş Kanunu md. 69).`});
+  if (f.calisma_saati != null && f.calisma_saati > 8) kirmizi.push({k:'Günlük süre aşımı', m:`Yaklaşık ${f.calisma_saati} saat çalışma. çalışma süresi en fazla günde 8 saat olabilir (Yönetmelik md. 6).`});
+  if (f.mola === false && (f.calisma_saati == null || f.calisma_saati > 4)) kirmizi.push({k:'Ara dinlenme yok', m:'4 ile 7,5 saat arası işlerde ortada bir saat ara dinlenmesi zorunludur (Yönetmelik md. 6).'});
+  for (const i of f.isler) {
+    if (i.makine && i.usta_yaninda === false) kirmizi.push({k:`Gözetimsiz riskli makine: ${i.makine}`, m:`"${i.ad}". Eğitim ve deneyim eksikliğinin güvenlik riski doğurduğu işlerde 18 yaş altı çalıştırılamaz; işveren tecrübesizliğe karşı korumakla yükümlüdür (${M5}).`});
+  }
+  if (f.tehlikeli_madde.length) kirmizi.push({k:'Tehlikeli madde', m:`${f.tehlikeli_madde.join(', ')}. Zararlı ve tehlikeli maddelere maruz kalma ihtimali olan işler 18 yaş altına yasaktır (${M5}).`});
+  if (f.gurultu) kirmizi.push({k:'Yüksek gürültü ya da titreşim', m:`Gürültü ve/veya titreşimin yüksek olduğu ortamlarda 18 yaş altı çalıştırılamaz (${M5}).`});
+  if (f.para_tasima) kirmizi.push({k:'Para taşıma / tahsilat', m:`Para taşıma ve tahsilat işleri 18 yaş altına yasaktır (${M5}).`});
+  if (f.parca_basi) kirmizi.push({k:'Parça başı ya da prim ile ücret', m:`Parça başı ve prim sistemiyle ücret ödenen işlerde 18 yaş altı çalıştırılamaz (${M5}).`});
+  if (f.tatil_gunu) kirmizi.push({k:'Tatil gününde çalışma', m:'Çocuk ve genç işçiler ulusal bayram ve genel tatil günlerinde çalıştırılamaz (Yönetmelik md. 9); hafta tatili kesintisiz 40 saatten az olamaz (md. 8).'});
+  return kirmizi;
+}
+const pad = h => String(h).padStart(2,'0');
+
+// ---------- Çevrimdışı çıkarım (yedek) ----------
+const GRI = ['çay','süpür','temizl','depo','yıka','ayak işi','paspas','bekle','getir götür','sigara al','ekmek al'];
+const BECERI = ['değiştir','öğren','gösterdi','yaptık','yaptım','ölç','montaj','söktük','taktık','bağladık','çektim','ayarla','çalıştık','kaynak','tamir','kestik','boyadık'];
+const MADDE = ['tiner','solvent','asit','kimyasal','yapıştırıcı','selülozik','boya'];
+const DUYGU = ['bırak','sıkıl','boşuna','öğretmiyor','bağır','kavga','istemiyorum','dokundurmuyor','hiçbir şey öğren','azarla'];
+const SAYI = {'bir':1,'iki':2,'üç':3,'dört':4,'beş':5,'altı':6,'yedi':7,'sekiz':8,'dokuz':9,'on bir':11,'onbir':11,'on iki':12,'on':10};
+function saatOku(s) {
+  const d = s.match(/(\d{1,2})\s*(?::|\.)\s*(\d{2})/); if (d) return +d[1];
+  const a = s.match(/(\d{1,2})/); if (a) return +a[1];
+  for (const k of Object.keys(SAYI).sort((x,y)=>y.length-x.length)) if (s.includes(k)) return SAYI[k];
+  return null;
+}
+function cevrimdisi(text) {
+  const t = text.toLocaleLowerCase('tr');
+  const f = {isler:[], cikis_saati:null, calisma_saati:null, mola:null, tehlikeli_madde:[], gurultu:false, para_tasima:false, parca_basi:false, tatil_gunu:false, duygular:[], kkd:false};
+  const ustaYok = /usta\w*\s+(yoktu|gitti|çıktı|ayrıldı)|tek başıma|sen hallet|kimse göstermem|kimse öğretmem/.test(t);
+  const ustaVar = /ustamla|ustayla|birlikte|usta\w* gösterdi/.test(t);
+  const cumleler = t.split(/[.!?\n]+|,\s*(?=sonra|ardından)/).map(x=>x.trim()).filter(Boolean);
+  for (const c of cumleler) {
+    if (/çık|kal|kadar|başla/.test(c) && /akşam|gece|sabah|saat|\d|kadar|te\b|ta\b|de\b|da\b/.test(c) && !GRI.some(g=>c.includes(g)) && !BECERI.some(b=>c.includes(b)) && !RISKLI_MAKINE.some(m=>c.includes(m))) continue;
+    if (DUYGU.some(d=>c.includes(d)) && !GRI.some(g=>c.includes(g))) continue;
+    if (/mola|öğle arası/.test(c) && !BECERI.some(b=>c.includes(b))) continue;
+    if (/maske|eldiven|gözlük|kulaklık/.test(c) && !RISKLI_MAKINE.some(m=>c.includes(m))) continue;
+    const makine = RISKLI_MAKINE.find(m=>c.includes(m)) || null;
+    const gri = GRI.some(g=>c.includes(g));
+    const beceri = BECERI.some(b=>c.includes(b)) || !!makine;
+    if (!gri && !beceri) continue;
+    const parcalar = gri ? c.split(/,\s*/).filter(p=>GRI.some(g=>p.includes(g))) : [c];
+    for (const p of parcalar) f.isler.push({ad: ilkHarf(p), kova: gri ? 'ogretmeyen' : 'ogretici', makine: gri ? null : makine, usta_yaninda: gri ? null : (ustaYok && !/ustamla|ustayla|birlikte/.test(p) ? false : (ustaVar ? true : null))});
+  }
+  const cik = t.match(/(akşam|gece)?\s*(saat\s*)?([0-9:.]+|on bir|onbir|on iki|yedi|sekiz|dokuz|beş|altı|dört|on)\s*(['’]?[ae]?\s*kadar|['’]?[td][ae]\s*çıktı|['’]?[td][ae]\s*çık)/);
+  if (cik) { let h = saatOku(cik[3]); if (h != null) { if (h < 12) h += 12; f.cikis_saati = h; } }
+  if (/gece yarısı/.test(t)) f.cikis_saati = 24;
+  const bas = t.match(/sabah\s*(saat\s*)?([0-9:.]+|yedi|sekiz|dokuz|altı)/);
+  const sure = t.match(/(\d{1,2})\s*saat\s*(çalıştı|kaldı)/);
+  if (sure) f.calisma_saati = +sure[1];
+  else if (bas && f.cikis_saati != null) { const b = saatOku(bas[2]); if (b != null) f.calisma_saati = f.cikis_saati - b - 1; }
+  if (/mola (vermedik|yok|yapmadık|vermediler)|ara vermedik|yemek yemedik/.test(t)) f.mola = false;
+  else if (/mola|öğle arası/.test(t)) f.mola = true;
+  f.tehlikeli_madde = MADDE.filter(m=>t.includes(m));
+  f.gurultu = /kırıcı|hilti|çok gürültü|kulağım çınl/.test(t);
+  f.para_tasima = /tahsilat|para (taşı|yatır|götür)|bankaya para/.test(t);
+  f.parca_basi = /parça başı|prim (veriyor|alıyor)/.test(t);
+  f.tatil_gunu = /bayram|resmi tatil|pazar günü çalış/.test(t);
+  f.duygular = DUYGU.filter(d=>t.includes(d));
+  f.kkd = /maske|eldiven|gözlük|kulaklık|baret/.test(t);
+  f.takip = (f.isler.some(i=>i.makine) && !f.kkd) ? 'Makineyi kullanırken gözlük ya da eldiven taktın mı?' : (f.cikis_saati == null && f.isler.length ? 'Bugün saat kaçta çıktın?' : null);
+  return f;
+}
+const ilkHarf = s => { s = s.replace(/^(sonra|ardından|bugün|açıkçası)\s+/,''); return s.charAt(0).toLocaleUpperCase('tr') + s.slice(1); };
+
+// ---------- Yapay zeka çıkarımı (Claude) ----------
+let sample = null;
+const ISTEM = metin => `Sen bir bilgi çıkarma aracısın. Aşağıda Türkiye'de MESEM'de okuyan bir çırağın gün sonu notu var. Hukuki karar VERME; sadece notta açıkça söylenenleri yapılandır. Söylenmeyen alanlara null yaz, tahmin etme.
+Sadece şu JSON'u döndür:
+{"isler":[{"ad":"kısa iş tanımı, çırağın sözleriyle","kova":"ogretici" veya "ogretmeyen" (çay, temizlik, ayak işi, araba yıkama, beklemek gibi meslek öğretmeyen işler ogretmeyen),"makine":"kullanılan makine adı tek kelime (pres, torna, freze, taşlama, kaynak, hızar, testere, planya, matkap, kompresör, kırıcı) ya da null","usta_yaninda":true/false/null}],
+"cikis_saati":0-24 arası tam sayı (akşam 9 = 21) ya da null,
+"calisma_saati":sayı ya da null (sadece başlangıç ve bitiş ya da süre söylendiyse),
+"mola":true/false/null,
+"tehlikeli_madde":["tiner","asit" gibi söylenen maddeler] ya da [],
+"gurultu":true/false,"para_tasima":true/false,"parca_basi":true/false,"tatil_gunu":true/false,
+"duygular":["bırakma isteği, sıkılma, azarlanma, öğretilmeme gibi söylenen duygular"],
+"kkd":true/false (gözlük, eldiven, maske gibi koruyucu donanım söylendi mi),
+"takip":"eksik kalan en önemli bilgi için çırağa sorulacak tek kısa, nazik soru" ya da null}
+Not: """${metin}"""`;
+async function yapayZeka(metin) {
+  if (!sample) return null;
+  try {
+    const v = await sample.json(ISTEM(metin), {modelTier:'default'});
+    if (!v || !Array.isArray(v.isler)) return null;
+    return {
+      isler: v.isler.filter(i=>i && i.ad).map(i=>({ad:String(i.ad), kova: i.kova === 'ogretmeyen' ? 'ogretmeyen' : 'ogretici', makine: i.makine ? String(i.makine).toLocaleLowerCase('tr') : null, usta_yaninda: typeof i.usta_yaninda === 'boolean' ? i.usta_yaninda : null})),
+      cikis_saati: Number.isFinite(+v.cikis_saati) && v.cikis_saati !== null ? +v.cikis_saati : null,
+      calisma_saati: Number.isFinite(+v.calisma_saati) && v.calisma_saati !== null ? +v.calisma_saati : null,
+      mola: typeof v.mola === 'boolean' ? v.mola : null,
+      tehlikeli_madde: Array.isArray(v.tehlikeli_madde) ? v.tehlikeli_madde.map(String) : [],
+      gurultu: !!v.gurultu, para_tasima: !!v.para_tasima, parca_basi: !!v.parca_basi, tatil_gunu: !!v.tatil_gunu,
+      duygular: Array.isArray(v.duygular) ? v.duygular.map(String) : [],
+      kkd: !!v.kkd, takip: v.takip ? String(v.takip) : null
+    };
+  } catch (e) { return null; }
+}
+
+// ---------- Bırakma riski (8.6) ----------
+function birakmaRiski(f) {
+  const neden = []; let p = 0;
+  const gri = f.isler.filter(i=>i.kova==='ogretmeyen').length, top = f.isler.length;
+  if (top && gri / top > 0.5) { p += 35; neden.push('İşlerin çoğu meslek öğretmiyor'); }
+  if (f.duygular.length) { p += 40; neden.push('Bırakma ya da sıkılma ifadesi'); }
+  if (f.isler.some(i=>i.makine && i.usta_yaninda===false)) { p += 15; neden.push('Gözetimsiz bırakılma'); }
+  if (f.cikis_saati != null && f.cikis_saati >= 20) { p += 10; neden.push('Uzun ve geç saatler'); }
+  return {puan: Math.min(p,100), seviye: p >= 60 ? 'Yüksek' : p >= 30 ? 'Orta' : 'Düşük', neden};
+}
+
+// ---------- Ekran ----------
+function cizListe(oncekiSira, hedefId) {
+  const ol = $('list'); ol.textContent = '';
+  atolyeler.forEach((a, i) => {
+    const li = el('li', 'ws' + (a.id === hedefId && a.neden.length ? ' hot' : ''));
+    li.append(el('div','n', String(i+1)));
+    const mid = el('div'); mid.append(el('div','t',a.ad), el('div','d',a.alan));
+    if (a.neden.length) { const w = el('div','why'); a.neden.forEach(n=>w.append(el('span',null,n))); mid.append(w); }
+    li.append(mid);
+    const s = el('div','s');
+    const once = oncekiSira ? oncekiSira.indexOf(a.id) : -1;
+    if (once > i) { s.append(el('div','up', `↑ ${once - i} sıra`)); }
+    s.append(el('div', null, `öncelik ${a.skor}`));
+    li.append(s); ol.append(li);
+  });
+}
+function kart(cls, k, metin, m) { const c = el('div','card '+cls); c.append(el('div','k',k), el('div',null,metin)); if (m) c.append(el('div','m',m)); return c; }
+
+async function analiz() {
+  const metin = $('note').value.trim();
+  if (!metin) { $('status').textContent = 'Önce bir not yaz ya da örneklerden birini seç.'; return; }
+  const go = $('go'); go.disabled = true; $('status').textContent = sample ? 'Yapay zeka notu okuyor…' : 'Not okunuyor…';
+  let f = await yapayZeka(metin), kaynak = 'Yapay zeka (Claude) çıkarımı';
+  if (!f) { f = cevrimdisi(metin); kaynak = 'Çevrimdışı çıkarım (yapay zeka erişilemediğinde yedek)'; }
+  const kirmizi = kurallar(f), risk = birakmaRiski(f);
+  const out = $('out'); out.textContent = '';
+  out.append(el('div','status', kaynak + ' · kararları yönetmelik kuralları veriyor'));
+  const facts = el('div','facts');
+  const add = s => facts.append(el('span','fact',s));
+  add(`${f.isler.length} iş`);
+  if (f.cikis_saati != null) add(`Çıkış ${pad(f.cikis_saati % 24)}:00`);
+  if (f.calisma_saati != null) add(`~${f.calisma_saati} saat`);
+  if (f.mola != null) add(f.mola ? 'Mola var' : 'Mola yok');
+  const mk = f.isler.filter(i=>i.makine).map(i=>i.makine); if (mk.length) add('Makine: ' + [...new Set(mk)].join(', '));
+  out.append(facts);
+  for (const i of f.isler) {
+    if (i.makine && i.usta_yaninda === false) continue; // gözetimsiz iş öğretici sayılmaz, kırmızıda gösterilir
+    out.append(i.kova === 'ogretici' ? kart('g','Öğretici iş · portföye eklendi', i.ad) : kart('y','Öğretmeyen iş · eğitim kalitesi uyarısı', i.ad));
+  }
+  for (const r of kirmizi) out.append(kart('r','Olası ihlal · koordinatöre işaret', r.k, r.m));
+  if (!kirmizi.length) out.append(kart('g','Kural ihlali bulunmadı', 'Bu notta yasak iş ya da saat ihlali görünmüyor.'));
+  const rb = el('div','risk'); rb.append(el('div','k', `SDG 8.6 erken uyarı · bırakma riski: ${risk.seviye}`));
+  const mt = el('div','meter'), bar = el('i'); mt.append(bar); rb.append(mt);
+  rb.append(el('div','m', risk.neden.length ? risk.neden.join(' · ') : 'Risk sinyali yok.'));
+  out.append(rb); requestAnimationFrame(()=>{ bar.style.width = risk.puan + '%'; });
+  if (f.takip) out.append(el('div','ask', 'Sistemin takip sorusu: ' + f.takip));
+
+  // koordinatör sırası
+  const c = CIRAKLAR.find(x=>x.id===$('cirak').value), a = atolyeler.find(x=>x.id===c.atolye);
+  const onceki = atolyeler.map(x=>x.id);
+  a.neden = [];
+  if (kirmizi.length) {
+    a.isaret += 1;
+    if (a.isaret >= 2) { a.skor += 60; a.neden.push(`Örüntü: ${a.isaret} farklı çıraktan işaret`); }
+    else { a.skor += 15; a.neden.push('İlk işaret · eşik bekleniyor'); }
+    [...new Set(kirmizi.map(r=>r.k.split(':')[0]))].slice(0,3).forEach(k=>a.neden.push(k));
+  }
+  if (risk.seviye === 'Yüksek') { a.skor += 30; a.neden.push('Bırakma riski yüksek çırak'); }
+  else if (risk.seviye === 'Orta') { a.skor += 12; a.neden.push('Öğretmeyen iş ağırlıklı'); }
+  atolyeler.sort((x,y)=>y.skor-x.skor);
+  cizListe(onceki, a.id);
+  $('status').textContent = '';
+  go.disabled = false;
+}
+
+function sifirla() {
+  atolyeler = ATOLYE0.map(a => ({...a, neden:[]}));
+  $('out').textContent = ''; $('status').textContent = ''; $('note').value = '';
+  cizListe(null, null);
+}
+
+CIRAKLAR.forEach(c => { const o = el('option', null, c.ad); o.value = c.id; $('cirak').append(o); });
+ORNEKLER.forEach(o => { const b = el('button','chip',o.ad); b.type = 'button'; b.addEventListener('click', ()=>{ $('cirak').value = o.cirak; $('note').value = o.not; }); $('presets').append(b); });
+$('go').addEventListener('click', analiz);
+$('reset').addEventListener('click', sifirla);
+cizListe(null, null);
+
+// yetenekler: yapay zeka ve sesli dikte
+if (window.claude && window.claude.use) {
+  window.claude.use('sample').then(s => { sample = s; }).catch(()=>{});
+  window.claude.use('dictation').then(d => {
+    if (!d) return;
+    const mic = $('mic'); mic.hidden = false; let dinliyor = false;
+    d.onFinal(({text}) => { const n = $('note'); n.value = (n.value ? n.value + ' ' : '') + text; });
+    d.onState(({state}) => { dinliyor = state === 'listening'; mic.classList.toggle('on', dinliyor); mic.textContent = dinliyor ? 'Durdur' : 'Söyle'; });
+    mic.addEventListener('click', () => { if (dinliyor) { d.stop().catch(()=>{}); } else { d.start().catch(e => { if (e && e.code === 'not_granted') mic.hidden = true; }); } });
+  }).catch(()=>{});
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
