@@ -65,6 +65,14 @@ Renkler: yeşil iyi, sarı uyarı, pembe ihlal.
 - **8.6:** Bırakma riski erken görülür, çırak sistemde kalır.
 - **8.5:** Genç kalfaya düzenli ek gelir, meslekte kalır.
 
+**Nasıl ölçeriz?**
+| Hedef | Gösterge | Başlangıç değeri | Hedefimiz | Kaynak |
+|---|---|---|---|---|
+| 8.8 (ana) | Ziyaretlerin uygunsuz işletmeye denk gelme oranı | ~%9,2 (2024: 23.252 / 253.940) | ≥%27, yani 3 kat (pilotta ölçülecek) | MEB'in TBMM yanıtı (NTV, Evrensel aktarımı) |
+| 8.6 | Meslek ve teknik ortaöğretimde 20 gün ve üzeri devamsız öğrenci oranı | **%49,78 (2025)**; 2023'te %46,61 | Pilot çıraklarında ≤%42, yani MEB'in kendi 2025 hedefi | [MEB 2025 Yıl Sonu İzleme Raporu, Tablo 6, s. 17](https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_03/69bbb0883fe1f089402773_2024-2028_Stratejik_Plani_2025_Yil_Sonu_Izleme_ve_Degerlendirme_Raporu.pdf) |
+
+MESEM'e özgü bırakma oranı yayımlanmadığı için devamsızlığı kullanıyoruz: bırakmanın en erken ve ölçülebilir işareti devamsızlık. Rapor da devamsızlığın nedenleri arasında çalışma saatlerinin okulla çakışmasını sayıyor. Sınırlılık: oran tüm meslek liselerini kapsıyor; pilotta kendi çıraklarımızın oranını e-Okul'dan ölçeceğiz.
+
 ## Sorunun büyüklüğü
 - MEB'in 3 Eylül 2026'da TBMM'ye verdiği yanıta göre 2025-2026'da MESEM öğrencileri **9.950 iş kazası** geçirdi, **37 öğrenci öldü**. ([Evrensel](https://www.evrensel.net/haber/6000138/egitim-is-mesemde-rakamlar-celiskili-cocuk-olumleri-13ten-37ye-cikti))
 - Bakanlığın Haziran 2026 yanıtında ise 2016'dan beri 3.080 kaza ve 13 ölüm yazıyordu. İki yanıt birbiriyle çelişiyor; İSİG Meclisi en az 20 ölüm sayıyor. ([Evrensel](https://www.evrensel.net/haber/5990397/meb-mesem-ler-hakkinda-verileri-paylasti-3-bin-80-is-kazasi-13-is-cinayeti), [Gazete Oksijen](https://gazeteoksijen.com/turkiye/mesem-bilancosu-10-yilda-13-cocuk-mebin-programinda-oldu-280711)) Güvenilir bir kayıt sisteminin olmaması, bizim sistemin çözmeye çalıştığı sorunun ta kendisi.
