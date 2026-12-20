@@ -61,6 +61,12 @@ button[disabled]{opacity:.55;cursor:wait}
 .g{background:var(--greenbg);border-color:var(--green)}.g .k{color:var(--green)}
 .y{background:var(--graybg);border-color:var(--gray)}.y .k{color:var(--gray)}
 .r{background:var(--redbg);border-color:var(--red)}.r .k{color:var(--red)}
+.card .k{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card .md{font-size:12px;border-radius:99px;padding:0 8px;background:var(--red);color:#fff;font-weight:600}
+.card .t2{font-weight:600}
+.gir{animation:gir .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.why span.bekl{border-color:var(--gray);color:var(--gray)}
 .risk{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bluebg)}
 .risk .k{font-weight:600;color:var(--blue);font-size:14px}
 .meter{height:10px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
@@ -83,7 +89,7 @@ li.ws.hot .n{color:var(--red)}
 .mentor .m{font-size:13px;color:var(--mute)}
 footer{font-size:13px;color:var(--mute);padding-block:4px 32px}
 footer a{color:var(--blue)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -154,7 +160,7 @@ const RISKLI_MAKINE = ['pres','torna','freze','taşlama','spiral','kaynak','hız
 function kurallar(f) {
   const kirmizi = [];
   if (f.cikis_saati != null && f.cikis_saati >= 20) kirmizi.push({k:'Gece döneminde çalışma', m:`Çıkış saati ${pad(f.cikis_saati)}:00. 18 yaşından küçükler gece döneminde çalıştırılamaz (${M5}; gece dönemi en geç 20.00'de başlar, İş Kanunu md. 69).`});
-  if (f.calisma_saati != null && f.calisma_saati > 8) kirmizi.push({k:'Günlük süre aşımı', m:`Yaklaşık ${f.calisma_saati} saat çalışma. çalışma süresi en fazla günde 8 saat olabilir (Yönetmelik md. 6).`});
+  if (f.calisma_saati != null && f.calisma_saati > 8) kirmizi.push({k:'Günlük süre aşımı', m:`Yaklaşık ${f.calisma_saati} saat çalışma. Çalışma süresi en fazla günde 8 saat olabilir (Yönetmelik md. 6).`});
   if (f.mola === false && (f.calisma_saati == null || f.calisma_saati > 4)) kirmizi.push({k:'Ara dinlenme yok', m:'4 ile 7,5 saat arası işlerde ortada bir saat ara dinlenmesi zorunludur (Yönetmelik md. 6).'});
   for (const i of f.isler) {
     if (i.makine && i.usta_yaninda === false) kirmizi.push({k:`Gözetimsiz riskli makine: ${i.makine}`, m:`Eğitim ve deneyim eksikliğinin güvenlik riski doğurduğu işlerde 18 yaş altı çalıştırılamaz; işveren tecrübesizliğe karşı korumakla yükümlüdür (${M5}).`});
@@ -220,7 +226,8 @@ function cevrimdisi(text) {
 const ilkHarf = s => { s = s.replace(/^(sonra|ardından|bugün|açıkçası)\s+/,''); return s.charAt(0).toLocaleUpperCase('tr') + s.slice(1); };
 
 // ---------- Yapay zeka çıkarımı (Claude) ----------
-let sample = null;
+let sample = null, zamanAsimi = false;
+const AI_SURE = 9000;
 const ISTEM = metin => `Sen bir bilgi çıkarma aracısın. Aşağıda Türkiye'de MESEM'de okuyan bir çırağın gün sonu notu var. Hukuki karar VERME; sadece notta açıkça söylenenleri yapılandır. Söylenmeyen alanlara null yaz, tahmin etme.
 Sadece şu JSON'u döndür:
 {"isler":[{"ad":"kısa iş tanımı, çırağın sözleriyle","kova":"ogretici" veya "ogretmeyen" (çay, temizlik, ayak işi, araba yıkama, beklemek gibi meslek öğretmeyen işler ogretmeyen),"makine":"kullanılan makine adı tek kelime (pres, torna, freze, taşlama, kaynak, hızar, testere, planya, matkap, kompresör, kırıcı) ya da null","usta_yaninda":true/false/null}],
@@ -236,7 +243,11 @@ Not: """${metin}"""`;
 async function yapayZeka(metin) {
   if (!sample) return null;
   try {
-    const v = await sample.json(ISTEM(metin), {modelTier:'default'});
+    const ctl = new AbortController(); let t;
+    const v = await Promise.race([
+      sample.json(ISTEM(metin), {modelTier:'default', signal: ctl.signal}),
+      new Promise((_, rej) => { t = setTimeout(() => { zamanAsimi = true; ctl.abort(); rej(new Error('timeout')); }, AI_SURE); })
+    ]).finally(() => clearTimeout(t));
     if (!v || !Array.isArray(v.isler)) return null;
     return {
       isler: v.isler.filter(i=>i && i.ad).map(i=>({ad:String(i.ad), kova: i.kova === 'ogretmeyen' ? 'ogretmeyen' : 'ogretici', makine: i.makine ? String(i.makine).toLocaleLowerCase('tr') : null, usta_yaninda: typeof i.usta_yaninda === 'boolean' ? i.usta_yaninda : null})),
@@ -263,19 +274,30 @@ function birakmaRiski(f) {
 }
 
 // ---------- Ekran ----------
+const hareketAz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cizListe(oncekiSira, hedefId) {
-  const ol = $('list'); ol.textContent = '';
+  const ol = $('list');
+  const eski = {}; ol.querySelectorAll('li.ws').forEach(li => { eski[li.dataset.id] = li.getBoundingClientRect().top; });
+  ol.textContent = '';
   atolyeler.forEach((a, i) => {
-    const li = el('li', 'ws' + (a.id === hedefId && a.neden.length ? ' hot' : ''));
+    const li = el('li', 'ws' + (a.id === hedefId && a.neden.length ? ' hot' : '')); li.dataset.id = a.id;
     li.append(el('div','n', String(i+1)));
     const mid = el('div'); mid.append(el('div','t',a.ad), el('div','d',a.alan));
     if (a.neden.length) { const w = el('div','why'); a.neden.forEach(n=>w.append(el('span',null,n))); mid.append(w); }
+    else if (a.isaret === 1) { const w = el('div','why'); w.append(el('span','bekl','Geçen hafta başka bir çıraktan 1 işaret · eşik bekleniyor')); mid.append(w); }
     li.append(mid);
     const s = el('div','s');
     const once = oncekiSira ? oncekiSira.indexOf(a.id) : -1;
     if (once > i) { s.append(el('div','up', `↑ ${once - i} sıra`)); }
     s.append(el('div', null, `öncelik ${a.skor}`));
     li.append(s); ol.append(li);
+  });
+  if (hareketAz) return;
+  ol.querySelectorAll('li.ws').forEach(li => {
+    const y0 = eski[li.dataset.id]; if (y0 == null) return;
+    const dy = y0 - li.getBoundingClientRect().top; if (!dy) return;
+    li.style.transition = 'none'; li.style.transform = `translateY(${dy}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { li.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1), background .4s'; li.style.transform = ''; }));
   });
 }
 const BAK = {'Gece döneminde çalışma':'Atölye akşam kaçta kapanıyor, çırak kaçta çıkıyor?','Günlük süre aşımı':'Çırağın çalışma saatleri','Ara dinlenme yok':'Mola düzeni','Gözetimsiz riskli makine':'Makinenin başında usta ve koruyucu var mı?','Tehlikeli madde':'Maddelerin saklanması ve koruyucu donanım','Yüksek gürültü ya da titreşim':'Ortamdaki gürültü','Para taşıma / tahsilat':'Çırağa para işi verilip verilmediği','Parça başı ya da prim ile ücret':'Çırağın ücret şekli','Tatil gününde çalışma':'Tatil günlerinde atölyenin açık olup olmadığı'};
@@ -290,14 +312,15 @@ function mentorGorevi(a, kirmizi) {
   m.append(el('div','m','Sonra öğretmen onaylar: Güvenli Usta / İzlemede / Bildirildi.'));
   box.append(m);
 }
-function kart(cls, k, metin, m) { const c = el('div','card '+cls); c.append(el('div','k',k), el('div',null,metin)); if (m) c.append(el('div','m',m)); return c; }
+function kart(cls, k, metin, m, md) { const c = el('div','card '+cls); const kk = el('div','k',k); if (md) kk.append(el('span','md',md)); c.append(kk, el('div','t2',metin)); if (m) c.append(el('div','m',m)); return c; }
 
 async function analiz() {
   const metin = $('note').value.trim();
   if (!metin) { $('status').textContent = 'Önce bir not yaz ya da örneklerden birini seç.'; return; }
   const go = $('go'); go.disabled = true; $('status').textContent = sample ? 'Yapay zeka notu okuyor…' : 'Not okunuyor…';
-  let f = await yapayZeka(metin), kaynak = 'Yapay zeka (Claude) çıkarımı';
-  if (!f) { f = cevrimdisi(metin); kaynak = 'Çevrimdışı çıkarım (yapay zeka erişilemediğinde yedek)'; }
+  zamanAsimi = false;
+  let f = await yapayZeka(metin), kaynak = 'Yapay zeka (Claude) okudu';
+  if (!f) { f = cevrimdisi(metin); kaynak = zamanAsimi ? 'Yapay zeka 9 saniyede yanıt vermedi; yedek çıkarım kullanıldı' : 'Çevrimdışı çıkarım (yapay zeka erişilemediğinde yedek)'; }
   const kirmizi = kurallar(f), risk = birakmaRiski(f);
   const out = $('out'); out.textContent = '';
   out.append(el('div','status', kaynak + ' · kararları yönetmelik kuralları veriyor'));
@@ -313,7 +336,7 @@ async function analiz() {
     if (i.makine && i.usta_yaninda === false) continue; // gözetimsiz iş öğretici sayılmaz, kırmızıda gösterilir
     out.append(i.kova === 'ogretici' ? kart('g','Öğretici iş · portföye eklendi', i.ad) : kart('y','Öğretmeyen iş · eğitim kalitesi uyarısı', i.ad));
   }
-  for (const r of kirmizi) out.append(kart('r','Olası ihlal · koordinatöre işaret', r.k, r.m));
+  for (const r of kirmizi) out.append(kart('r','Olası ihlal · koordinatöre işaret', r.k, r.m, 'Yönetmelik ' + ((r.m.match(/md\. \d+/)||['md. 5'])[0])));
   if (!kirmizi.length) out.append(kart('g','Kural ihlali bulunmadı', 'Bu notta yasak iş ya da saat ihlali görünmüyor.'));
   const rb = el('div','risk'); rb.append(el('div','k', `SDG 8.6 erken uyarı · bırakma riski: ${risk.seviye}`));
   const mt = el('div','meter'), bar = el('i'); mt.append(bar); rb.append(mt);
@@ -321,6 +344,8 @@ async function analiz() {
   out.append(rb); requestAnimationFrame(()=>{ bar.style.width = risk.puan + '%'; });
   if (f.takip) out.append(el('div','ask', 'Sistemin çırağa takip sorusu: ' + f.takip));
   out.append(el('div','hint', 'Jüri için iç görünüm: gerçek uygulamada çırak bu kartları görmez, sadece mikrofonu ve portföyünü görür.'));
+  [...out.children].forEach((ch, i) => { ch.classList.add('gir'); ch.style.animationDelay = (i * 110) + 'ms'; });
+  const bekle = hareketAz ? 0 : Math.min(out.children.length * 110 + 150, 1100);
 
   // koordinatör sırası
   const c = CIRAKLAR.find(x=>x.id===$('cirak').value), a = atolyeler.find(x=>x.id===c.atolye);
@@ -335,10 +360,8 @@ async function analiz() {
   if (risk.seviye === 'Yüksek') { a.skor += 30; a.neden.push('Bırakma riski yüksek çırak'); }
   else if (risk.seviye === 'Orta') { a.skor += 12; a.neden.push('Öğretmeyen iş ağırlıklı'); }
   atolyeler.sort((x,y)=>y.skor-x.skor);
-  cizListe(onceki, a.id);
-  mentorGorevi(a, kirmizi);
   $('status').textContent = '';
-  go.disabled = false;
+  setTimeout(() => { cizListe(onceki, a.id); mentorGorevi(a, kirmizi); go.disabled = false; }, bekle);
 }
 
 function sifirla() {
