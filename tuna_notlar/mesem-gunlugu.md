@@ -34,7 +34,7 @@ Türkiye'de MESEM kapsamında haftanın 4 günü işletmelerde çalışan lise �
 3. **Oyunlaştırılmış mikro eğitim:** Öğrenci işe başlamadan önce kendi sektörünün (oto tamir, elektrik, tekstil, metal) tehlikelerini ve haklarını kısa senaryolarla öğrenir; veli de sürece katılır.
 
 ## Sunumdan önce doğrulanacaklar
-Yukarıdaki problem ve kök neden iddialarına henüz kaynak eklenmedi.
+Kaynaklı veriler [araştırma notunda](mesem-arastirma.md); kök neden iddialarının bir kısmı hâlâ kaynaksız.
 - **"Bildirim kanalı yok" iddiası:** ALO 170 ve CİMER gibi genel kanallar var. Öğrencilerin bunları neden kullanmadığı ya da kullanamadığı araştırılmalı.
 - **Yaş aralığı:** MESEM'de yetişkin öğrenciler de olabilir; 14-18 yaşın payı bulunmalı.
 - **Anonimlik:** Atölyede tek çırak varsa bildirimi kimin yaptığı isimsiz de olsa anlaşılır. Uyarı ve puan tek bildirimle tetiklenmemeli; acil tehlike için ayrı bir yol gerekir.
@@ -46,5 +46,5 @@ Bunlar ekip kararı değil, notu yazarken eklenen tartışma başlıkları.
 - Çocuk, işverenden çekinmeden nasıl yazacak? Kimliği nasıl korunacak?
 - Ciddi bir tehlike yazılırsa kim, ne kadar sürede harekete geçecek?
 - 18 yaş altından veri toplamak için hangi izinler gerekiyor?
-- Benzer bir uygulama var mı? Özgünlük taraması yapılmadı.
-- MESEM'deki öğrenci, kaza ve denetim sayıları neler? Kaynaklı veri toplanmadı.
+- Benzer uygulamalar tarandı: [mesem-arastirma.md](mesem-arastirma.md). Düz günlük ve düz anonim bildirim özgün değil.
+- Öğrenci, kaza ve denetim sayıları [araştırma notunda](mesem-arastirma.md). 18 yaş altı payı hâlâ bilinmiyor.
